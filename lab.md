@@ -1,23 +1,22 @@
-# Cruxia-Labs — what we're building
+# Cruxia-Labs — What We Build
 
-We think intelligence is less about capability than the **governance of belief** — holding a belief, revising it correctly when the evidence changes, and proving the change. Today's models mostly *regenerate* rather than *revise*: they re-assert beliefs they were told to drop. We don't claim to have solved this; we build the parts that are deterministic, and we measure the rest.
+We think reliable intelligence is less about fluent generation than **verifiable revision and ground-truth execution** — holding a constraint or physical invariant, revising it deterministically when counter-evidence arrives, and emitting a cryptographic receipt any stranger can recompute offline.
 
-## The gap
+## The Two Silent Failure Modes
 
-Model reasoning isn't reproducible: the same prompt, run twice, can yield different conclusions — and a model will confidently re-assert a belief it was told to drop. Some of this is a formal limit on a single forward pass. We've machine-checked a small core of it and will publish those proofs as we go — only the proven ones. We treat that boundary as a **spear, not a wall**: we publish only what's proven and name where the proof stops.
+1. **Silent Numerical & Memory Drift in GPU Compute:** Unit tests and single-pass code reviews routinely miss strided-view memory overwrites, `FP32` catastrophic cancellation, and autograd gradient leaks across production GPU stacks.
+2. **Belief Rot in Agent Memory:** Flat Markdown instruction files (`CLAUDE.md`, `AGENTS.md`, `SKILL.md`) carry zero causal retraction; models and merges routinely re-assert dead rules that were already retired.
 
-## What we build
+## What Ships Here Today (All Apache-2.0 · Offline-Verifiable)
 
-A deterministic operator that revises a belief (or a constraint state) under new evidence and emits a proof of the change — replayable, and recomputable offline by someone who doesn't trust us. The shipped verb today is the narrowest one: catch a rule you retracted that came back. The direction is a family of verbs — *curate, revise, prove*, and further out *branch, compare, compose* — over your own storage. *(Most of that family is build-direction, not a shipped feature yet.)*
+- **Differential Hardware Oracles ([`cruxia`](https://github.com/Cruxia-Labs/cruxia)):** 12-check `FP64` differential qualification across PyTorch subgraphs with honest hardware provenance and Ed25519-signed `.crux` v2 receipts (`CRUXIA_NO_TELEMETRY=1`).
+- **Signed `.crux` v2 Memory & MCP Runtimes ([`onesesh`](https://github.com/Cruxia-Labs/onesesh), [`sagrada-mcp`](https://github.com/Cruxia-Labs/sagrada-mcp), [`collexiv-capsules`](https://github.com/Cruxia-Labs/collexiv-capsules)):** Socket-blocked `.crux` capsule verification (Ed25519 + DigiCert RFC-3161 + Sigstore Rekor), `0.5 ms` causal query routing, and `250` distilled open-source repository brains.
+- **Git-History Verification & Pre-Registration ([`sagrada-linter`](https://github.com/Cruxia-Labs/sagrada-linter), [`sagrada-distill`](https://github.com/Cruxia-Labs/sagrada-distill), [`campanile`](https://github.com/Cruxia-Labs/campanile), [`buto`](https://github.com/Cruxia-Labs/buto), [`er1-spec`](https://github.com/Cruxia-Labs/er1-spec)):** Deterministic zombie-rule CI gates ([worked diachronic example](showcase/diachronic/)), git-to-`.crux` compilers, diff-structure custody observatories, and bit-exact CPU pre-registration loops.
 
-A worked example: [indexing a real project's reversals](showcase/diachronic/). Over [yazelix](https://github.com/luccahuguet/yazelix)'s rule-file history, the operator anchors every change to the exact commit and proves each with an ER1 receipt you recompute offline, in two languages — while a flat long-context model, reading the same history, narrates the gist but can't say which version anything changed in. We index how facts *changed*, not facts.
+## Where the Proof Stops (Honest Scope Fence)
 
-## What we don't solve yet
-
-We certify **coherence, not correctness** — garbage in, certified garbage out. The revision operator is deterministic and guaranteed; reading beliefs out of free prose is honest-and-improving, not solved, and a prose-extracted belief never gates a HALT. We measure perception; we don't assert it. The honest edge is the point: a proof is only worth anything if it admits exactly what it cannot see.
+Receipt verifiers (`er1-spec`, `1sesh verify`) certify **coherence, provenance, and causal ordering** — that a verdict follows deterministically from the recorded inputs and signatures — while hardware differential gates (`cruxia qualify`) certify **numerical agreement against an `FP64` reference across the tested shapes and boundary traps**. Every tool states its exact verification boundary in `SCOPE_OF_CERTIFICATION.md` or `HONESTY.md`.
 
 ---
 
-*A claim about an AI's behavior should be something you can recompute yourself, offline, without trusting whoever made it. Run the command. The bytes either agree or they don't.*
-
-Built by Mars Ausili. See it run: [sagrada-linter](https://github.com/Cruxia-Labs/sagrada-linter) · [er1-spec](https://github.com/Cruxia-Labs/er1-spec).
+*A claim about code, math, or agent memory should be something you can recompute yourself, offline, without trusting whoever made it. Run the command. The bytes either agree or they don't.* — **Mars Ausili (`mars@cruxia.ai`)**
