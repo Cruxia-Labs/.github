@@ -14,7 +14,6 @@ Every CLI below runs locally with no account, no API key, and outbound network t
 | :--- | :--- | :--- |
 | **[`cruxia`](https://github.com/Cruxia-Labs/cruxia)** | `pip install cruxia && cruxia qualify --declarative-op "F.silu(gate) * up"` | Tests PyTorch GPU subgraphs against an `FP64` reference across 12 stride, buffer-canary, autograd, and `NaN` checks; emits Ed25519 `.crux.json` receipts. |
 | **[`cruxia-unreal-pack`](https://github.com/Cruxia-Labs/cruxia-unreal-pack)** | Paste into a UE 5.4–5.6 `Custom` HLSL node | Pure-`FP32` `.ush` headers for Unreal Engine 5 (`LWC` large-world rays, table-free `Substrate` BRDFs, and high-aspect-ratio `3DGS` conics) with Lean 4 proofs (`CRUXIA-SOURCE-EVAL-1.0`). |
-| **[`cruxia-openusd-pack`](https://github.com/Cruxia-Labs/cruxia-openusd-pack)** | `xcrun -sdk macosx metal -std=metal3.1 -O2 -c OpenUSD/CruxiaUsdPreviewSurfaceZeroLUT.metal` | Table-free `.metal` shaders and C++20 headers for `OpenUSD` (`HdStorm`), `OpenSubdiv`, `MaterialX`, and `OpenTimelineIO` (`CRUXIA-SOURCE-EVAL-1.0`). |
 | **[`onesesh`](https://github.com/Cruxia-Labs/onesesh)** | `uvx --from onesesh 1sesh cloak .` | Verifies Ed25519, RFC-3161, and Sigstore Rekor `.crux` archives with network sockets blocked and serves them over stdio MCP (`1sesh mcp`). |
 | **[`collexiv-capsules`](https://github.com/Cruxia-Labs/collexiv-capsules)** | `uvx --from onesesh 1sesh pull exp-p2` | 61 signed `.crux` study archives, Lean 4 proof modules, and 250 pre-compiled git-history capsules for open-source repositories. |
 | **[`sagrada-linter`](https://github.com/Cruxia-Labs/sagrada-linter)** | `uvx sagrada-linter read .` | Git-history linter and GitHub Action that detects retracted rules re-entering `CLAUDE.md`, `AGENTS.md`, `.cursorrules`, or `SKILL.md` (fixture: [`sagrada-specimen`](https://github.com/Cruxia-Labs/sagrada-specimen)). |
@@ -31,5 +30,7 @@ Every CLI below runs locally with no account, no API key, and outbound network t
 - **[onesesh.ai](https://onesesh.ai/)** — `1sesh` CLI and MCP documentation.
 - **[collexiv.org](https://collexiv.org/)** — Public index of signed `.crux` capsules.
 - **[beliefrotindex.com](https://beliefrotindex.com/)** — Empirical census of revived rules across public repositories.
+
+Machine-readable docs: [`cruxia.ai/llms.txt`](https://cruxia.ai/llms.txt) · [`cruxia.ai/llms-full.txt`](https://cruxia.ai/llms-full.txt) · [`cruxia.ai/.well-known/agent-card.json`](https://cruxia.ai/.well-known/agent-card.json)
 
 Contact: `mars@cruxia.ai`
