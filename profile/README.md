@@ -10,9 +10,10 @@ Every CLI below runs locally with no account, no API key, and outbound network t
 
 ## Tools and repositories
 
-| Repository | Try it locally | What it does |
+| Repository / Package | Try it locally | What it does |
 | :--- | :--- | :--- |
-| **[`cruxia`](https://github.com/Cruxia-Labs/cruxia)** | `pip install cruxia && cruxia qualify --declarative-op "F.silu(gate) * up"` | Tests PyTorch GPU subgraphs against an `FP64` reference across 12 stride, buffer-canary, autograd, and `NaN` checks; emits Ed25519 `.crux.json` receipts. |
+| **[`cruxia`](https://github.com/Cruxia-Labs/cruxia)** | `pip install "cruxia[runtime]" && cruxia qualify --declarative-op "F.silu(gate) * up"` | Tests PyTorch GPU subgraphs against an `FP64` reference across 12 stride, buffer-canary, autograd, and `NaN` checks, routes `FP64 -> FP32` lowering, and emits Ed25519 `.crux.json` receipts. |
+| **[`cruxia-metal`](https://pypi.org/project/cruxia-metal/)** | `pip install cruxia-metal && cruxia-metal taste` | Pure-GPU `PyTorch MPS` and `Apple MLX` numerical firewall, table-free `Metal` shaders, and 4-engine `16 KB` zero-copy Unified Memory loader for `M1`–`M6` Macs. |
 | **[`cruxia-unreal-pack`](https://github.com/Cruxia-Labs/cruxia-unreal-pack)** | Paste into a UE 5.4–5.6 `Custom` HLSL node | Pure-`FP32` `.ush` headers for Unreal Engine 5 (`LWC` large-world rays, table-free `Substrate` BRDFs, and high-aspect-ratio `3DGS` conics) with Lean 4 proofs (`CRUXIA-SOURCE-EVAL-1.0`). |
 | **[`onesesh`](https://github.com/Cruxia-Labs/onesesh)** | `uvx --from onesesh 1sesh cloak .` | Verifies Ed25519, RFC-3161, and Sigstore Rekor `.crux` archives with network sockets blocked and serves them over stdio MCP (`1sesh mcp`). |
 | **[`collexiv-capsules`](https://github.com/Cruxia-Labs/collexiv-capsules)** | `uvx --from onesesh 1sesh pull exp-p2` | 61 signed `.crux` study archives, Lean 4 proof modules, and 250 pre-compiled git-history capsules for open-source repositories. |
